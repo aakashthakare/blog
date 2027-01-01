@@ -1,7 +1,5 @@
 # Blog
 
-![](images/Blog_System.png)
-
 ## What is it?
 It's a,
 - System to write and publish blog posts.
