@@ -13,6 +13,7 @@
             href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Nunito:ital,wght@0,400..800;1,400..800&amp;display=swap'
             rel='stylesheet' />
         <meta content='width=device-width, initial-scale=1' name='viewport' />
+        <meta content='width=device-width, initial-scale=1' name='viewport' />
         <b:skin><![CDATA[
     
     #BlogArchive1 ul.flat {
@@ -542,8 +543,70 @@
             background-color: transparent !important;
             color: var(--text) !important;
             }
-           
+            [data-theme="dark"] .share-icons img {
+            filter: invert(1);
+            }
+            [data-theme="dark"] .entry-content section a[aria-label],
+            [data-theme="dark"] .entry-content section svg {
+            color: var(--text) !important;
+            }
+            [data-theme="dark"] .entry-content > p,
+            [data-theme="dark"] .entry-content > div:not(.highlight),
+            [data-theme="dark"] .entry-content span:not(.highlight *):not(.highlight) {
+            background-color: transparent !important;
+            color: var(--text) !important;
+            }
+            [data-theme="dark"] .highlight,
+            [data-theme="dark"] .highlight pre,
+            [data-theme="dark"] .highlight code,
+            [data-theme="dark"] .highlight .w {
+            background-color: var(--code-bg) !important;
+            color: var(--text) !important;
+            }
+            [data-theme="dark"] .entry-content pre,
+            [data-theme="dark"] .entry-content pre code {
+            background-color: var(--code-bg) !important;
+            color: var(--text) !important;
+            }
     ]]></b:skin>
+    <link crossorigin='anonymous' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css' rel='stylesheet' />
+    <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script>
+    <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js'></script>
+    <script type='text/javascript'>
+        //<![CDATA[
+        document.addEventListener("DOMContentLoaded", function () {
+        // Convert Jekyll/Rouge mermaid blocks into <pre class="mermaid">
+        document.querySelectorAll(".language-mermaid code, code.language-mermaid").forEach(function (codeBlock) {
+            const container = codeBlock.closest(".highlighter-rouge") || codeBlock.parentElement;
+            const pre = document.createElement("pre");
+            pre.className = "mermaid";
+            pre.textContent = codeBlock.textContent;
+            container.replaceWith(pre);
+        });
+
+        // Render Mermaid Diagrams
+        if (typeof mermaid !== "undefined") {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            mermaid.initialize({
+            startOnLoad: true,
+            theme: isDark ? "dark" : "default"
+            });
+        }
+
+        // Render Math Formulas (KaTeX)
+        if (typeof renderMathInElement === "function") {
+            renderMathInElement(document.body, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+            });
+        }
+        });
+        //]]>
+        </script>
     </head>
     <body>
         <div class='head'>
@@ -784,29 +847,31 @@
                                     <b:include data='post' name='post' />
                                 </div>
                                 <b:if cond='data:blog.pageType == &quot;item&quot;'>
-                                    <div
-                                        style='display:flex; align-items:center; gap:16px; margin-top:16px;'>
-                                        <a
-                                            expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title'
-                                            target='_blank' rel='noopener noreferrer'>
-                                            <img src='https://cdn.simpleicons.org/x/000000'
-                                                alt='Share on X' title='Share on X' width='21px' />
-                                        </a>
-                                        <a
-                                            expr:href='&quot;https://www.linkedin.com/sharing/share-offsite/?url=&quot; + data:post.url'
-                                            target='_blank' rel='noopener noreferrer'>
-                                            <img
-                                                src='https://api.iconify.design/bi/linkedin.svg?color=%23000000'
-                                                alt='Share on LinkedIn' title='Share on LinkedIn'
-                                                width='24px' />
-                                        </a>
-                                        <a
-                                            expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.title + &quot; (&quot; + data:post.url + &quot;) &quot;'
-                                            target='_blank' rel='noopener noreferrer'>
-                                            <img src='https://cdn.simpleicons.org/whatsapp/000000'
-                                                alt='Share on WhatsApp' title='Share on WhatsApp'
-                                                width='24px' />
-                                        </a>
+                                    <div class='share-icons' style='display:flex; align-items:center; gap:16px; margin-top:16px;'>
+                                        <div
+                                            style='display:flex; align-items:center; gap:16px; margin-top:16px;'>
+                                            <a
+                                                expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title'
+                                                target='_blank' rel='noopener noreferrer'>
+                                                <img src='https://cdn.simpleicons.org/x/000000'
+                                                    alt='Share on X' title='Share on X' width='21px' />
+                                            </a>
+                                            <a
+                                                expr:href='&quot;https://www.linkedin.com/sharing/share-offsite/?url=&quot; + data:post.url'
+                                                target='_blank' rel='noopener noreferrer'>
+                                                <img
+                                                    src='https://api.iconify.design/bi/linkedin.svg?color=%23000000'
+                                                    alt='Share on LinkedIn' title='Share on LinkedIn'
+                                                    width='24px' />
+                                            </a>
+                                            <a
+                                                expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.title + &quot; (&quot; + data:post.url + &quot;) &quot;'
+                                                target='_blank' rel='noopener noreferrer'>
+                                                <img src='https://cdn.simpleicons.org/whatsapp/000000'
+                                                    alt='Share on WhatsApp' title='Share on WhatsApp'
+                                                    width='24px' />
+                                            </a>
+                                        </div>
                                     </div>
                                 </b:if>
                                 <!-- Ad -->
