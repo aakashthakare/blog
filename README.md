@@ -61,3 +61,37 @@ To re-sync one post without a code edit:
 1. Open **Actions → Sync Blog Posts → Run workflow**.
 2. Enter `post_path` (for example, `blogposts/<slug>/<slug>.md` or `blogposts/<slug>`).
 3. Run the workflow.
+
+## Refresh Token
+
+`pip` and `python3` are likely pointing to different Python environments (very common on macOS with Conda's `(base)` environment active). Using `python3 -m pip` guarantees the package installs into the exact interpreter running your script.
+
+1. **Install the package directly into your active `python3` environment:**
+```bash
+python3 -m pip install google-auth-oauthlib
+
+```
+
+
+*Verification:* The output ends with `Successfully installed google-auth-oauthlib-...` (or `Requirement already satisfied`).
+2. **Verify the module is now visible to `python3`:**
+```bash
+python3 -c "import google_auth_oauthlib; print('OK')"
+
+```
+
+
+*Verification:* The terminal prints `OK` with no errors.
+3. **Run the refresh script again:**
+```bash
+CLIENT_ID="your-client-id" CLIENT_SECRET="your-client-secret" python3 refresh_token.py
+
+```
+
+*Verification:* Your browser opens to the Google sign-in/consent screen, and afterward the terminal prints `Saved valid token to token.json`.
+
+4. Copy and update secret in repository settings
+
+```python
+python3 -m json.tool token.json > /dev/null && pbcopy < token.json && echo "Copied valid JSON"
+```
