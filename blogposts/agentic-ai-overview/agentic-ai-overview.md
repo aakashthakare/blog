@@ -1,6 +1,7 @@
 ---
 title: "agentic-ai-overview"
 draft: true
+post: 2867656336848299920
 ---
 
 <img src='images/agenticai.png' height='500px' width='100%' />
