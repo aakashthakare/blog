@@ -62,19 +62,20 @@ jobs:
       - name: Sync changed posts to Blogger
         if: steps.changes.outputs.has_changes == 'true'
         env:
-          TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
-          TOKEN_FILE: token.json
-          BLOG_ID: ${{ secrets.BLOG_ID }}
+            TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+            TOKEN_FILE: token.json
+            BLOG_ID: ${{ secrets.BLOG_ID }}
         run: |
-          set -euo pipefail
-          umask 077
-          printf '%s' "$TOKEN_JSON" > "$TOKEN_FILE"
+            set -euo pipefail
+            umask 077
+            printf '%s' "$TOKEN_JSON" | sed 's/\\"/"/g' > "$TOKEN_FILE"
+            python3 -m json.tool "$TOKEN_FILE" > /dev/null
 
-          while IFS= read -r target; do
-            [ -n "$target" ] || continue
-            echo "Syncing: $target"
-            python3 sync_blogger.py "$target"
-          done < changed_posts.txt
+            while IFS= read -r target; do
+                [ -n "$target" ] || continue
+                echo "Syncing: $target"
+                python3 sync_blogger.py "$target"
+            done < changed_posts.txt
 
       - name: Commit new Blogger post IDs
         if: steps.changes.outputs.has_changes == 'true'

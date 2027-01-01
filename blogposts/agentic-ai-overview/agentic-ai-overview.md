@@ -125,8 +125,6 @@ This provides a high-level view of the Agentic AI architecture. In practice, the
 
 ## Summary
 
-Agentic AI brings together multiple layers to create intelligent systems that can sense, think, and act autonomously. 
-
-While we explored basic architecture and tools commonly used in each layer, the choice of implementation always depends on the problem at hand, the scale, and the requirements of the system being built.
+Agentic AI brings together multiple layers to create intelligent systems that can sense, think, and act autonomously. While we explored basic architecture and tools commonly used in each layer, the choice of implementation always depends on the problem at hand, the scale, and the requirements of the system being built.
 
 Agentic AI is still evolving, but understanding its architecture provides a strong foundation for designing practical and future-ready intelligent systems.
