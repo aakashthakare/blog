@@ -4,6 +4,7 @@ permalink: /
 title: "AI & Clean Code"
 labels: AI, CleanCode
 draft: true
+post: 5611490377724558018
 ---
 
 <img src='/assets/images/post/ai-and-cleancode/ai-and-clean-code-cover.png' height='500px' width='100%' />

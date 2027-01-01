@@ -4,6 +4,7 @@ permalink: /
 title: "Observability Pipeline"
 labels: observability,kibana
 draft: true
+post: 2540527048053742107
 ---
 
 <img src='images/observability-pipeline.png' height='500px' width='100%' />
