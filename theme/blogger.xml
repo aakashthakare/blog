@@ -1825,7 +1825,7 @@
                 All rights reserved. </p>
         </div>
         <script type='text/javascript'>
-      //<![CDATA[
+        //<![CDATA[
         const themeToggle = document.getElementById("theme-toggle");
         const savedTheme = localStorage.getItem("theme");
 
