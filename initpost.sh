@@ -1,11 +1,28 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-blogposttitle=$1
+slug="${1:-}"
+if [ -z "$slug" ]; then
+  echo "Usage: $0 <post-slug>" >&2
+  exit 1
+fi
 
-git checkout -b draft/$blogposttitle 
-git push -u origin draft/$blogposttitle
+dir="blogposts/$slug"
+file="$dir/$slug.md"
 
-echo "Waiting for GitHub Action to create and commit the post files."
-sleep 150
+if [ -e "$dir" ]; then
+  echo "Post already exists: $dir" >&2
+  exit 1
+fi
 
-git pull --rebase
+mkdir -p "$dir/images"
+
+cat > "$file" <<EOF
+---
+title: "$slug"
+draft: true
+---
+
+EOF
+
+echo "Created $file"

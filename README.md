@@ -16,26 +16,48 @@ It's a,
 - Python3
 
 
-## Steps
-1. Create a new branch for blog post draft.
+## Drafting and Publishing
 
-```
-git checkout -b draft/someblogtopic 
-git push -u origin draft/someblogtopic
-```
+Posts live under `blogposts/<slug>/<slug>.md` (with images in `blogposts/<slug>/images/`). Drafts and published posts both use `main`—no `draft/` branches or PRs are required.
 
-2. Wait for a minute to initialize the draft.
+### 1. Create a New Post
+Run the local scaffold script:
 
-3. Pull initialized draft `blogpost/someblogtopic`
-```
-git pull --rebase
+```bash
+./initpost.sh <slug>
 ```
 
-4. Commit and push changes to the draft branch.
+This creates `blogposts/<slug>/<slug>.md` with `draft: true` in the front matter and an `images/` folder.
 
-5. Once ready with the blog post, create PR to Main
+### 2. Write & Iterate as a Draft
 
-6. Merge PR to publish the blogpost.
+1. Edit `blogposts/<slug>/<slug>.md` and add screenshots to `blogposts/<slug>/images/`.
+2. Keep `draft: true` in front matter while iterating.
+3. Commit and push to `main`:
 
+```bash
+git add blogposts/<slug>
+git commit -m "draft: <slug>"
+git push origin main
+```
 
+4. GitHub Actions (`sync.yml`) detects the changed folder, creates or updates the Blogger draft, and (if configured to write back) records the Blogger `post` ID in front matter.
 
+### 3. Publish a Post
+
+1. Set `draft: false` in `blogposts/<slug>/<slug>.md` (and confirm `title` and `labels`).
+2. Commit and push to `main`:
+
+```bash
+git add blogposts/<slug>
+git commit -m "publish: <slug>"
+git push origin main
+```
+
+### 4. Re-Sync a Single Post Manually
+
+To re-sync one post without a code edit:
+
+1. Open **Actions → Sync Blog Posts → Run workflow**.
+2. Enter `post_path` (for example, `blogposts/<slug>/<slug>.md` or `blogposts/<slug>`).
+3. Run the workflow.

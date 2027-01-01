@@ -1,0 +1,82 @@
+name: Sync Blog Posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blogposts/**"
+  workflow_dispatch:
+    inputs:
+      post_path:
+        description: "Optional single post path (e.g. blogposts/my-topic/my-topic.md)"
+        required: false
+        type: string
+
+concurrency:
+  group: blog-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: python -m pip install google-api-python-client google-auth beautifulsoup4
+
+      - name: Resolve changed blogposts
+        id: changes
+        env:
+          INPUT_POST_PATH: ${{ inputs.post_path }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_POST_PATH" ]; then
+            printf '%s\n' "$INPUT_POST_PATH" > changed_posts.txt
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'blogposts/**' \
+            | awk -F/ 'NF >= 2 { print "blogposts/" $2 }' \
+            | sort -u > changed_posts.txt || true
+
+          if [ -s changed_posts.txt ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            cat changed_posts.txt
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No blogposts changes detected."
+          fi
+
+      - name: Sync changed posts to Blogger
+        if: steps.changes.outputs.has_changes == 'true'
+        env:
+          TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+          TOKEN_FILE: token.json
+          BLOG_ID: ${{ secrets.BLOG_ID }}
+          CHANGED_LIST: changed_posts.txt
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$TOKEN_JSON" > "$TOKEN_FILE"
+
+          while IFS= read -r target; do
+            [ -n "$target" ] || continue
+            echo "Syncing: $target"
+            POST_PATH="$target" bash blog.sh
+          done < "$CHANGED_LIST"
+
+      - name: Cleanup credentials and temp files
+        if: always()
+        run: rm -f token.json changed_posts.txt
