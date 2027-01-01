@@ -87,7 +87,7 @@ For complex goals multiple agents need to collaborate, in this setup  agents nee
 - **Decentralized**: Agents communicate peer to peer, share the data and distribute work as per the need.
 - **Human Operated**: Human takes care of governance, review and decision making.
 
-<img src='images/agenticai-agents.png' height='220px' width='100%' />
+<img src='images/agenticai-agents.png' height='240px' width='100%' />
 
 Following would be the end to end high level workflow in multi-agent AgenticAI setup,
 

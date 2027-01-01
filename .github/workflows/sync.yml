@@ -32,7 +32,7 @@ jobs:
           cache: "pip"
 
       - name: Install Python dependencies
-        run: python -m pip install google-api-python-client google-auth beautifulsoup4
+        run: python -m pip install -r requirements.txt
 
       - name: Resolve changed blogposts
         id: changes
@@ -65,7 +65,6 @@ jobs:
           TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
           TOKEN_FILE: token.json
           BLOG_ID: ${{ secrets.BLOG_ID }}
-          CHANGED_LIST: changed_posts.txt
         run: |
           set -euo pipefail
           umask 077
@@ -74,8 +73,19 @@ jobs:
           while IFS= read -r target; do
             [ -n "$target" ] || continue
             echo "Syncing: $target"
-            POST_PATH="$target" bash blog.sh
-          done < "$CHANGED_LIST"
+            python3 sync_blogger.py "$target"
+          done < changed_posts.txt
+
+      - name: Commit new Blogger post IDs
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          if [ -n "$(git status --porcelain blogposts/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add blogposts/
+            git commit -m "chore: record blogger post id [skip ci]"
+            git push
+          fi
 
       - name: Cleanup credentials and temp files
         if: always()
