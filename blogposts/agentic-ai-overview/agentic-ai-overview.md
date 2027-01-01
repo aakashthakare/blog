@@ -1,7 +1,8 @@
 ---
 title: "Agentic AI Overview"
-draft: true
+draft: false
 post: 2867656336848299920
+labesl: AI
 ---
 
 <img src='images/agenticai.png' height='500px' width='100%' />

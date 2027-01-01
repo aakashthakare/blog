@@ -3,11 +3,11 @@ layout: post
 permalink: /
 title: "AI & Clean Code"
 labels: AI, CleanCode
-draft: true
+draft: false
 post: 5611490377724558018
 ---
 
-<img src='/assets/images/post/ai-and-cleancode/ai-and-clean-code-cover.png' height='500px' width='100%' />
+<img src='images/ai-and-clean-code-cover.png' height='500px' width='100%' />
 
 ## Clean Code
 
@@ -48,7 +48,7 @@ Currently, the majority of software developers are using coding assistants — b
 
 Remember, the navigator may distract or show wrong direction. (_imagine your parent/spouse_ 😅).
 
-<img src='/assets/images/post/ai-and-cleancode/driver-navigator.png' height='450px' width='100%' />
+<img src='images/driver-navigator.png' height='450px' width='100%' />
 
 Coding assistant is growing much faster than expected because of the backed models and industry shift. Organisations are competing for _faster_ growth along with better quality. There are numerous coding assistants which are shaping (_changing_) the way we developers code.
 
