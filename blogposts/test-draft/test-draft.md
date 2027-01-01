@@ -52,3 +52,5 @@ stateDiagram-v2
     Published --> Archived: Archive
     Archived --> [*]
 ```
+
+<img src="images/test.jpg">
